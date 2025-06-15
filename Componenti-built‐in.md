@@ -86,7 +86,7 @@ Questo componente è pensato per ottimizzare automaticamente le immagini. Se uti
 ```tsx
 import Image from "next/image";
 
-export default function Contact() {
+export default function Immagine() {
     return (
         <>
             <Image 
@@ -125,3 +125,55 @@ Questo componente ci permette di:
 - Caricare in modo ottimizzato script esterni
 - Avere un controllo sul momento di caricamento
 - Prevenire il blocco del rendering
+
+Per funzionare, **è necessario importare questo componente** in alto nella pagina in cui si vuole usare.
+
+Abbiamo la possibilità di decidere la "strategia" con cui caricare lo script:
+- `beforeInteractive`: Carica lo script prima l'interattività
+- `afterInteractive`: Carica lo script dopo l'interattività
+- `lazyOnload`: Carica lo script dopo tutto il resto (usato per script pesanti da caricare)
+> Per "interattività" si intende quando la pagina diventa effettivamente interattiva per l'utente.
+
+```tsx
+import Script from "next/script";
+
+export default function Script() {
+    return (
+        <>
+            <Script src="https://kit.fontawesome.com/13b5932c36.js" strategy="beforeInteractive"></Script>
+        </>
+    );
+}
+```
+
+Possiamo scrivere il codice di uno script inline:
+```tsx
+import Script from "next/script";
+
+export default function Script() {
+    return (
+        <>
+            <Script id="show-banner">
+                {`document.getElementById('banner').classList.remove('hidden')`}
+            </Script>
+        </>
+    );
+}
+```
+
+Possiamo eseguire codice in base a determinati eventi:
+```tsx
+import Script from "next/script";
+
+export default function Script() {
+    return (
+        <>
+            <Script
+                src="/analytics.js"
+                onLoad={() => console.log('Script loaded')}
+                onError={(e) => console.error('Script failed to load', e)}
+            ></Script>
+        </>
+    );
+}
+```
