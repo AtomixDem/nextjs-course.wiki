@@ -37,3 +37,28 @@ Poiché i layout sono componenti server, non puoi usare useState, useEffect o al
 "use client";
 ```
 in cima al file. Ma normalmente è meglio che il layout resti "server", e che i componenti client (come la Navbar) siano separati.
+
+---
+
+## 🛠 Esempio di Layout
+
+```tsx
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="it">
+      <body>
+
+        <Navbar></Navbar>
+        {children}
+        <Footer></Footer>
+
+      </body>
+    </html>
+  );
+}
+```
+In questo esempio abbiamo aggiungi il componente `<Navbar>` in alto e il componente `<Footer>` in basso. L'elemento `{children}` rappresenta il contenuto della pagina che ovviamente cambierà in base alla pagina richiesta.
