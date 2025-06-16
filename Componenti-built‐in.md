@@ -126,7 +126,20 @@ export default function Immagine() {
 
 > **`style`** ci permette di aggiungere dello stile personalizzato all'immagine.
 
-#### Gestire immagini con un CDN
+Altri attributi:
+- `quality`: ci permette di decidere la qualità dell'immagine che ci serve (`quality={75}` va da 1 a 100)
+- `priority`: possiamo decidere di dare la priorità di caricamento a questa immagine (`priority={true}`)
+- `loading`: il caricamento può essere `eager` o `lazy` in base alla priorità dell'immagine
+- `onLoad` e `onError`: esegue azioni per un determinato evento
+> ```tsx
+> <Image 
+>     src="/Logo.jpg"
+>     onLoad={() => console.log('Image loaded')}
+>     onError={(e) => console.error('Image failed to load', e)}
+> ></Image>
+> ```
+
+#### Gestire immagini con un CDN:
 Per poter gestire le immagini di un sito tramite CDN e quindi prendendole da un altro server tramite URL (per evitare di occupare troppo spazio nel web server in cui risiede Next.js, per esempio in Vercel), puoi seguire la guida apposita [qui](https://github.com/AtomixDem/nextjs-course/wiki/Gestione-immagini-via-CDN).
 
 ---
@@ -155,6 +168,7 @@ Abbiamo la possibilità di decidere la "strategia" con cui caricare lo script:
 - `beforeInteractive`: Carica lo script prima l'interattività
 - `afterInteractive`: Carica lo script dopo l'interattività
 - `lazyOnload`: Carica lo script dopo tutto il resto (usato per script pesanti da caricare)
+- `worker`: carica lo script all’interno di un Web Worker, cioè fuori dal thread principale del browser (main thread). Questo significa che lo script: non blocca il rendering della pagina, viene eseguito in parallelo al resto della pagina, non ha accesso diretto al DOM ma solo a funzionalità disponibili nei Web Workers (come fetch, postMessage, ecc.).
 > Per "interattività" si intende quando la pagina diventa effettivamente interattiva per l'utente.
 
 ```tsx
@@ -169,7 +183,7 @@ export default function Script() {
 }
 ```
 
-Possiamo scrivere il codice di uno script inline:
+#### Scrivere il codice di uno script inline:
 ```tsx
 import Script from "next/script";
 
@@ -184,7 +198,7 @@ export default function Script() {
 }
 ```
 
-Possiamo eseguire codice in base a determinati eventi:
+#### Eseguire codice in base a determinati eventi:
 ```tsx
 import Script from "next/script";
 
@@ -193,10 +207,34 @@ export default function Script() {
         <>
             <Script
                 src="/analytics.js"
-                onLoad={() => console.log('Script loaded')}
-                onError={(e) => console.error('Script failed to load', e)}
+                onReady={() => console.log('Script loaded')} // Quando lo script è pronto
+                onLoad={() => console.log('Script loaded')} // Quando lo script è stato caricato
+                onError={(e) => console.error('Script failed to load', e)} // Quando lo script genera un errore
             ></Script>
         </>
     );
 }
 ```
+
+#### Sicurezza CSP:
+
+L'attributo `nonce` nel componente <Script> di Next.js è legata alla sicurezza, in particolare alla Content Security Policy (CSP).
+
+```tsx
+<Script
+  src="https://example.com/tracker.js"
+  nonce="mioNonceUnico123"
+/></Script>
+```
+
+Il nonce (number used once) è un token univoco che può essere associato agli script inline o esterni per dire al browser “Questo script è sicuro, eseguilo.” È una contromisura contro gli attacchi XSS (Cross-Site Scripting).
+
+Puoi usarlo se:
+- Stai implementando una Content Security Policy forte che blocca script inline o esterni non autorizzati
+- Vuoi permettere l’esecuzione solo di script firmati da te (tramite nonce)
+- Il tuo sito è particolarmente sensibile a rischi XSS (es. gestisce dati utente, finanza, login, ecc.)
+
+Da ricordare:
+- Il `nonce` dovrebbe essere rigenerato per ogni richiesta (token casuale, lato server)
+- Mai hardcodare il `nonce` se la tua applicazione è pubblica o in produzione
+- Deve coincidere con il valore specificato nella tua CSP
