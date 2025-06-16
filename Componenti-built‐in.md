@@ -50,6 +50,26 @@ Quando clicchi sul <Link replace>, Next.js sostituisce la voce corrente nella cr
 <Link href="/new-page" replace>Replace route</Link>
 ```
 
+#### Utilizzo di `scroll`:
+Questo attributo controlla se, dopo la navigazione, la pagina deve scrollare automaticamente in alto (top).
+
+Se `scroll={true}`, quando clicchi su un <Link>, Next.js scrolla automaticamente in cima alla pagina (top: 0) dopo il cambio di rotta.
+
+Se `scroll={false}`, quando clicchi su un <Link>, mantiene la posizione dello scroll attuale, quindi la nuova pagina sarà visualizzata con lo stesso offset verticale.
+
+```tsx
+<Link href="/pagina2" scroll={true}>Pagina successiva</Link>
+```
+
+#### Altri attributi:
+- `prefetch`: abilita (o disabilita) il precaricamento automatico della pagina linkata in background. Questo attributo è `true` di default, quindi, Next.js inizia a scaricare la pagina linkata non appena il link entra nel viewport (cioè diventa visibile).
+- `shallow `: permette di navigare verso una nuova rotta senza eseguire il data fetching lato server (come getServerSideProps, getStaticProps, o getInitialProps).
+> In questo esempio, se sei già su `/profilo`, cambiando solo la query string, Next.js non ricaricherà i dati della pagina, ma aggiornerà solo l’URL e il componente se necessario.
+> ```tsx
+> <Link href="/profilo?tab=posts" shallow={true}>Visualizza post</Link>
+> ```
+- `local`: se usi la localizzazione (i18n) in Next.js, locale ti permette di forzare una lingua specifica per quel link. Viene usato se vuoi offrire link per cambiare lingua o se gestisci contenuti multi-lingua e vuoi forzare un determinato locale.
+
 ---
 
 ## 🏞️ Componente `<Image>`
@@ -105,6 +125,9 @@ export default function Immagine() {
 > **`fill`** permette all'immagine di riempire tutto lo spazio disponibile sulla pagina. Quando si utilizza questo attributo, non bisogna mettere `width` e `height`, altrimenti la pagina produrrà un errore.
 
 > **`style`** ci permette di aggiungere dello stile personalizzato all'immagine.
+
+#### Gestire immagini con un CDN
+Per poter gestire le immagini di un sito tramite CDN e quindi prendendole da un altro server tramite URL (per evitare di occupare troppo spazio nel web server in cui risiede Next.js, per esempio in Vercel), puoi seguire la guida apposita [qui](https://github.com/AtomixDem/nextjs-course/wiki/Gestione-immagini-via-CDN).
 
 ---
 
