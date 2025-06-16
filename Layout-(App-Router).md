@@ -30,7 +30,7 @@ app/
 
 ---
 
-⚠️ Attenzione: I layout non supportano hook client-side (di default)
+## ⚠️ Attenzione: I layout non supportano hook client-side (di default)
 
 Poiché i layout sono componenti server, non puoi usare useState, useEffect o altri hook React al loro interno. Se vuoi farlo, devi aggiungere:
 ```tsx
