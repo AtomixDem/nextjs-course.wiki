@@ -1,4 +1,4 @@
-# 🔠 Componenti built-in
+# Componenti built-in
 
 I componenti built-in di Next.js sono semplici componenti (come in React, leggi la guida [qui](https://github.com/AtomixDem/react-course/wiki/Componenti)) che però sono già stati creati e importati durante l'installazione del Framework.
 
