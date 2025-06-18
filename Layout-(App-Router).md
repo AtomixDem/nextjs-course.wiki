@@ -10,7 +10,11 @@ Un layout in Next.js è un componente speciale che definisce la struttura comune
 
 ### Vantaggio principale: mantiene lo stato tra le pagine:
 
-Uno dei grandi vantaggi dei layout in Next.js (usando l’App Router, cioè la cartella /app) è che mantengono lo stato dei componenti condivisi quando cambi pagina.
+I principali vantaggi dei layout in Next.js sono:
+- Riutilizzabili su più pagine
+- Possono essere Server side o Client side
+- Possono fetchare dati
+- Mantengono lo stato dei componenti quando cambi pagina
 
 ---
 
