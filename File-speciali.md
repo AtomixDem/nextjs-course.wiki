@@ -76,3 +76,15 @@ app/
 - `blog/loading.tsx` mostra skeleton durante i fetch nella sezione blog
 - `global-error.tsx` protegge da errori in `layout.tsx` o `template.tsx`
 - `not-found.tsx` mostra pagina 404 personalizzata quando `notFound()` è invocato
+
+---
+
+## ⏮️ Pulsante "Riprova"
+
+Per le pagine `error.tsx`, `global-error.tsx` e `not-found.tsx`, possiamo inserire un tasto per riprovare il caricamento del contenuto:
+
+```tsx
+<button onClick={() => reset()}>
+  Riprova
+</button>
+```
