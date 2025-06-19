@@ -11,7 +11,7 @@ I file speciali sono file con nomi riservati (come loading.tsx, error.tsx, not-f
 
 ## ⏳ Loading file - `loading.tsx`
 
-Il file di loading (caricamento) serve a mostrare uno skeleton o animazione di caricamento mentre una pagina o un layout sta caricando dati. Reactincapsula il contenuto in un wrapper <Suspense>, mostrando la UI definita in loading.js fino a quando il contenuto non è pronto. È utile per migliorare la UX, evitando che l’utente stia su una pagina vuota o con uno spin che carica.
+Il file di loading (caricamento) serve a mostrare uno skeleton o animazione di caricamento mentre una pagina o un layout sta caricando dati. React incapsula il contenuto in un wrapper `<Suspense>`, mostrando la UI definita in `loading.js` fino a quando il contenuto non è pronto. È utile per migliorare la UX, evitando che l’utente stia su una pagina vuota o con uno spin che carica.
 
 Esempio di loading:
 
