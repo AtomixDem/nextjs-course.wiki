@@ -53,11 +53,35 @@ Per default, `fetch()` in Next.js usa la cache.
 
 **Per disabilitare il caching:**
 ```tsx
-await fetch(url, { cache: "no-store" });
+export default async function UsersPage() {
+  const response = await fetch("https://jsonplaceholder.typicode.com/users",
+    {
+      cache: "no-store", // Forza l'uso della cache
+    }
+  );
+  const users = await response.json();
 ```
+
 **Per aggiornare ogni tot secondi (ISR):**
 ```tsx
-await fetch(url, { next: { revalidate: 10 } });
+export default async function UsersPage() {
+  const response = await fetch("https://jsonplaceholder.typicode.com/users",
+    {
+      next: { revalidate: 60 }, // Rende la cache valida per 60 secondi
+    }
+  );
+  const users = await response.json();
+```
+
+**Per forzare l'uso della cache:**
+```tsx
+export default async function UsersPage() {
+  const response = await fetch("https://jsonplaceholder.typicode.com/users",
+    {
+      cache: "force-cache", // Forza l'uso della cache
+    }
+  );
+  const users = await response.json();
 ```
 
 ---
