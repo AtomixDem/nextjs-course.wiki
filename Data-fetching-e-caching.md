@@ -56,7 +56,7 @@ Per default, `fetch()` in Next.js usa la cache.
 export default async function UsersPage() {
   const response = await fetch("https://jsonplaceholder.typicode.com/users",
     {
-      cache: "no-store", // Forza l'uso della cache
+      cache: "no-store", // Vieta l'uso della cache
     }
   );
   const users = await response.json();
