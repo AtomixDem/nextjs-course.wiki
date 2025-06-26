@@ -47,6 +47,41 @@ Il middleware è:
 
 ---
 
+## 🔧 Come avere più Middleware
+
+Per avere più funzioni middleware possiamo usare una tecnica per importare altre funzioni in quello principale, potendone avere solo uno. Puoi organizzare il codice in più funzioni separate, modulari e riutilizzabili, e poi importarle e usarle dentro il file `/middleware.ts`.
+
+Struttura il progetto delle funzioni nel seguente modo:
+```
+/middleware.ts
+/middleware/
+  auth.ts
+  language.ts
+  block-ip.ts
+```
+
+In ogni file sotto la cartella `/midddleware/` possiamo inserire più funzioni, per poi importarli tutto nel file principale.
+```ts
+import { NextRequest, NextResponse } from 'next/server';
+import { checkAuth } from './middleware/auth';
+import { blockBannedIp } from './middleware/block-ip';
+import { redirectLanguage } from './middleware/language';
+
+export function middleware(req: NextRequest) {
+  // Ordine delle verifiche
+  const checks = [blockBannedIp, checkAuth, redirectLanguage];
+
+  for (const check of checks) {
+    const res = check(req);
+    if (res) return res; // Se una funzione restituisce NextResponse, blocca e risponde
+  }
+
+  return NextResponse.next(); // Nessun blocco, continua
+}
+```
+
+---
+
 ## 🧪 Esempi pratici
 
 ### Esempio base:
